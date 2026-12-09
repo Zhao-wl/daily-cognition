@@ -43,7 +43,7 @@ else{h+=line(20,205-f*28,300,205-f*28)+poly(C,'var(--accent)')+poly(P,'var(--acc
 $('svg1').innerHTML=h;$('v1').textContent=fmt(f/10);$('out1').textContent='a = '+fmt(a)+' m；120等分采样最大内部高度差约 '+fmt(max*100)+' cm。抛物线在两端之间略高于悬链线。';}
 function draw2(){let f=+$('sag').value,w=+$('weight').value,a=solve(f),H=w*a,S=2*a*Math.sinh(5/a),V=w*S/2,T=Math.hypot(H,V),pts=[];
 for(let i=0;i<=100;i++){let x=-5+i/10;pts.push([160+x*23,75+(f-cat(x,a))*23]);}
-let scale=50/T;let h=tx(160,17,'水平反力 H · 竖向反力 V')+line(45,75,275,75)+poly(pts,'var(--accent)')+circle(45,75)+circle(275,75);
+let scale=35/T;let h=tx(160,17,'水平反力 H · 竖向反力 V')+line(45,75,275,75)+poly(pts,'var(--accent)')+circle(45,75)+circle(275,75);
 for(let side of [-1,1]){let x=160+side*115,X=x+side*H*scale,Y=75-V*scale;let dx=X-x,dy=Y-75;h+=line(x,75,X,Y,'var(--accent2)')+line(X,Y,X-.18*dx+.13*dy,Y-.18*dy-.13*dx,'var(--accent2)')+line(X,Y,X-.18*dx-.13*dy,Y-.18*dy+.13*dx,'var(--accent2)');}
 h+=tx(160,206,'H = '+fmt(H)+' N')+tx(160,225,'支点 T = '+fmt(T)+' N');$('svg2').innerHTML=h;$('v2').textContent=f;$('vW').textContent=w;$('out2').textContent='所需链长 '+fmt(S)+' m；H='+fmt(H)+' N；每端 V='+fmt(V)+' N；支点张力 '+fmt(T)+' N。改变线重不改变此处固定的几何。';}
 function shape(extra,H){let loads=[40+extra,40,40],xs=[2.5,5,7.5];let R=loads.reduce((s,p,i)=>s+p*(10-xs[i])/10,0);let M=x=>R*x-loads.reduce((s,p,i)=>s+p*Math.max(0,x-xs[i]),0);return {loads,xs,R,points:[0,...xs,10].map(x=>[x,M(x)/H])};}
